@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>くらしの便利ツール | awatake</title>
+<meta name="description" content="和暦・西暦・年齢の早わかり、でか文字ボード、割り勘・消費税計算。日々の「困りごと」をその場で解決する、ブラウザだけで動く便利ツールです。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <p class="top-eyebrow">KURASHI TOOLS</p>
+  <h1>くらしの便利ツール</h1>
+  <p class="top-lead">日々の「困りごと」を、その場でパッと解決。</p>
+  <p class="today-banner" id="today-banner">今日の日付を確認中…</p>
+</header>
+
+<div class="wrap">
+
+  <div class="tabs" role="tablist" aria-label="ツールの切り替え">
+    <button class="tab-btn" role="tab" id="tab-nenrei" aria-selected="true" aria-controls="panel-nenrei">
+      <span class="tab-icon">📅</span>年号・年齢<br>早わかり
+    </button>
+    <button class="tab-btn" role="tab" id="tab-dekamoji" aria-selected="false" aria-controls="panel-dekamoji">
+      <span class="tab-icon">🔤</span>でか文字<br>ボード
+    </button>
+    <button class="tab-btn" role="tab" id="tab-okane" aria-selected="false" aria-controls="panel-okane">
+      <span class="tab-icon">💴</span>お金の<br>計算
+    </button>
+  </div>
+
+  <!-- ===== ツール1: 年号・年齢 ===== -->
+  <section class="panel active" id="panel-nenrei" role="tabpanel" aria-labelledby="tab-nenrei">
+    <div class="card">
+      <h2>生年月日から 年齢・年号をしらべる</h2>
+      <p class="hint">書類の記入で迷いがちな「西暦・和暦・満年齢」をまとめて表示します。</p>
+
+      <label class="fld" for="era-select">生まれた年の年号</label>
+      <div class="row">
+        <div style="flex: 1.2;">
+          <select id="era-select">
+            <option value="西暦">西暦</option>
+            <option value="令和">令和</option>
+            <option value="平成">平成</option>
+            <option value="昭和" selected>昭和</option>
+            <option value="大正">大正</option>
+            <option value="明治">明治</option>
+          </select>
+        </div>
+        <div>
+          <input type="number" id="birth-year" inputmode="numeric" min="1" max="2100" placeholder="年" aria-label="年">
+        </div>
+      </div>
+
+      <div class="row" style="margin-top: 12px;">
+        <div>
+          <label class="fld" for="birth-month" style="margin-top:0;">月</label>
+          <select id="birth-month"></select>
+        </div>
+        <div>
+          <label class="fld" for="birth-day" style="margin-top:0;">日</label>
+          <select id="birth-day"></select>
+        </div>
+      </div>
+
+      <button class="btn" id="calc-age-btn">計算する</button>
+
+      <div class="result" id="age-result" aria-live="polite"></div>
+    </div>
+
+    <div class="card">
+      <h2>年号の早見表</h2>
+      <p class="hint">「令和◯年は西暦何年？」もここで確認できます。</p>
+      <table class="quick-table">
+        <tr><th>年号</th><th>西暦への直し方</th><th>例</th></tr>
+        <tr><td>令和</td><td>令和の年 ＋ 2018</td><td id="ex-reiwa"></td></tr>
+        <tr><td>平成</td><td>平成の年 ＋ 1988</td><td>平成10年 → 1998年</td></tr>
+        <tr><td>昭和</td><td>昭和の年 ＋ 1925</td><td>昭和21年 → 1946年</td></tr>
+        <tr><td>大正</td><td>大正の年 ＋ 1911</td><td>大正10年 → 1921年</td></tr>
+        <tr><td>明治</td><td>明治の年 ＋ 1867</td><td>明治40年 → 1907年</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===== ツール2: でか文字ボード ===== -->
+  <section class="panel" id="panel-dekamoji" role="tabpanel" aria-labelledby="tab-dekamoji">
+    <div class="card">
+      <h2>でか文字ボード</h2>
+      <p class="hint">伝えたい言葉を、画面いっぱいの大きな文字で表示します。騒がしい場所や、声が届きにくいときに。</p>
+
+      <label class="fld" for="board-input">伝えたい言葉</label>
+      <textarea id="board-input" rows="3" placeholder="例：ゆっくり話してください"></textarea>
+
+      <p class="hint" style="margin: 12px 0 0;">よく使う言葉（押すと入力されます）</p>
+      <div class="chips" id="preset-chips">
+        <button class="chip">ありがとう</button>
+        <button class="chip">ゆっくり話してください</button>
+        <button class="chip">もう一度お願いします</button>
+        <button class="chip">大丈夫です</button>
+        <button class="chip">水をください</button>
+        <button class="chip">トイレはどこですか</button>
+        <button class="chip">助けてください</button>
+      </div>
+
+      <label class="fld" style="margin-top:16px;">文字の色</label>
+      <div class="seg" id="board-color-seg">
+        <label><input type="radio" name="board-color" value="normal" checked><span>黒地に白文字</span></label>
+        <label><input type="radio" name="board-color" value="invert"><span>白地に黒文字</span></label>
+      </div>
+
+      <button class="btn" id="show-board-btn">大きく表示する</button>
+    </div>
+  </section>
+
+  <!-- ===== ツール3: お金の計算 ===== -->
+  <section class="panel" id="panel-okane" role="tabpanel" aria-labelledby="tab-okane">
+    <div class="card">
+      <h2>割り勘の計算</h2>
+      <p class="hint">会計金額と人数を入れると、一人分の金額が出ます。</p>
+
+      <label class="fld" for="warikan-total">会計金額（円）</label>
+      <input type="number" id="warikan-total" inputmode="numeric" min="1" placeholder="例：12800">
+
+      <label class="fld" for="warikan-people">人数（人）</label>
+      <input type="number" id="warikan-people" inputmode="numeric" min="1" placeholder="例：5">
+
+      <label class="fld">端数のあつかい</label>
+      <div class="seg">
+        <label><input type="radio" name="warikan-unit" value="100" checked><span>100円単位</span></label>
+        <label><input type="radio" name="warikan-unit" value="10"><span>10円単位</span></label>
+        <label><input type="radio" name="warikan-unit" value="1"><span>1円単位</span></label>
+      </div>
+
+      <button class="btn" id="warikan-btn">割り勘を計算する</button>
+      <div class="result" id="warikan-result" aria-live="polite"></div>
+    </div>
+
+    <div class="card">
+      <h2>消費税の計算</h2>
+      <p class="hint">「税込でいくら？」「本体価格はいくら？」がすぐ分かります。</p>
+
+      <label class="fld" for="tax-amount">金額（円）</label>
+      <input type="number" id="tax-amount" inputmode="numeric" min="1" placeholder="例：1980">
+
+      <label class="fld">計算の向き</label>
+      <div class="seg">
+        <label><input type="radio" name="tax-dir" value="add" checked><span>税抜 → 税込</span></label>
+        <label><input type="radio" name="tax-dir" value="remove"><span>税込 → 税抜</span></label>
+      </div>
+
+      <label class="fld">税率</label>
+      <div class="seg">
+        <label><input type="radio" name="tax-rate" value="10" checked><span>10%（標準）</span></label>
+        <label><input type="radio" name="tax-rate" value="8"><span>8%（軽減）</span></label>
+      </div>
+
+      <button class="btn" id="tax-btn">消費税を計算する</button>
+      <div class="result" id="tax-result" aria-live="polite"></div>
+    </div>
+  </section>
+
+</div>
+
+<!-- でか文字の全画面表示 -->
+<div id="board-overlay" role="dialog" aria-label="でか文字表示。タップすると閉じます">
+  <div id="board-text"></div>
+  <p id="board-close-hint">画面をタップすると閉じます</p>
+</div>
+
+<footer class="bottom">
+  <p>くらしの便利ツール — <a href="https://m3-kawasaki.github.io/homepage1/">awatake のホームページ</a>へ戻る</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
